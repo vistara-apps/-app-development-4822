@@ -22,6 +22,7 @@ export function usePaymentContext() {
     if (!paymentResponse) throw new Error("payment response is absent");
     const decoded = decodeXPaymentResponse(paymentResponse);
     console.log(`decoded payment response: ${JSON.stringify(decoded)}`);
+    return decoded;
   }, [walletClient]);
 
   return { createSession };
